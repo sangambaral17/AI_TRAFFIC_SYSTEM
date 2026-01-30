@@ -1,0 +1,48 @@
+{
+    "scenario_id": "fire_emergency_thamel_001",
+    "name": "Fire Emergency in Thamel Commercial Building",
+    "description": "Fire reported in 4-story commercial building in Thamel tourist area",
+    "timestamp": "2026-03-10T14:20:00+05:45",
+    "location": {
+        "address": "Thamel Marg, Thamel, Kathmandu",
+        "coordinates": {
+            "lat": 27.7151,
+            "lon": 85.3109
+        }
+    },
+    "incident_type": "fire",
+    "severity": "critical",
+    "details": {
+        "building_type": "commercial",
+        "floors": 4,
+        "people_trapped": "unknown",
+        "fire_size": "spreading",
+        "smoke_visible": true,
+        "nearby_buildings": "high density area"
+    },
+    "required_resources": {
+        "police": 2,
+        "ambulance": 2,
+        "fire": 3
+    },
+    "expected_outcomes": {
+        "response_time_target": "6 minutes",
+        "resolution_time_estimate": "120 minutes",
+        "evacuation_needed": true,
+        "traffic_control_needed": true
+    },
+    "simulation_parameters": {
+        "available_police_units": 4,
+        "available_ambulances": 3,
+        "available_fire_units": 2,
+        "traffic_congestion_level": "moderate",
+        "concurrent_incidents": 1
+    },
+    "success_criteria": {
+        "multi_agency_coordination": true,
+        "all_resource_types_assigned": true,
+        "response_time_met": true,
+        "escalation_handled": true,
+        "complete_audit_trail": true
+    }
+}

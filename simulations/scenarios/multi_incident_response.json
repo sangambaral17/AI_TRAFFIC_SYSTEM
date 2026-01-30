@@ -1,0 +1,78 @@
+{
+    "scenario_id": "multi_incident_response_001",
+    "name": "Multiple Simultaneous Incidents",
+    "description": "Three incidents occurring within 10 minutes testing resource allocation",
+    "timestamp": "2026-04-05T08:45:00+05:45",
+    "incidents": [
+        {
+            "id": "inc_001",
+            "type": "accident",
+            "severity": "moderate",
+            "location": {
+                "address": "Tripureshwor, Kathmandu",
+                "coordinates": {
+                    "lat": 27.6939,
+                    "lon": 85.3131
+                }
+            },
+            "required_resources": {
+                "police": 1,
+                "ambulance": 1
+            }
+        },
+        {
+            "id": "inc_002",
+            "type": "medical",
+            "severity": "severe",
+            "location": {
+                "address": "Maharajgunj, Kathmandu",
+                "coordinates": {
+                    "lat": 27.7351,
+                    "lon": 85.3292
+                }
+            },
+            "required_resources": {
+                "ambulance": 1
+            }
+        },
+        {
+            "id": "inc_003",
+            "type": "hazard",
+            "severity": "minor",
+            "location": {
+                "address": "Balaju, Kathmandu",
+                "coordinates": {
+                    "lat": 27.7333,
+                    "lon": 85.3000
+                }
+            },
+            "required_resources": {
+                "police": 1
+            }
+        }
+    ],
+    "simulation_parameters": {
+        "total_available_police": 3,
+        "total_available_ambulances": 2,
+        "total_available_fire": 2,
+        "incident_timing": {
+            "inc_001": "T+0 minutes",
+            "inc_002": "T+5 minutes",
+            "inc_003": "T+8 minutes"
+        }
+    },
+    "success_criteria": {
+        "optimal_resource_allocation": true,
+        "priority_based_assignment": true,
+        "no_resource_conflicts": true,
+        "all_incidents_handled": true,
+        "response_times_acceptable": true
+    },
+    "test_objectives": [
+        "Validate resource allocation algorithm under constraint",
+        "Test priority-based assignment",
+        "Verify no double-assignment of resources",
+        "Measure system performance with concurrent incidents",
+        "Validate dispatcher decision support"
+    ]
+}

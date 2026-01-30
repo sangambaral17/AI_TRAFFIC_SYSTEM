@@ -1,0 +1,45 @@
+{
+  "scenario_id": "major_accident_ring_road_001",
+  "name": "Major Accident on Ring Road",
+  "description": "Multi-vehicle accident during evening rush hour on Ring Road near Koteshwor",
+  "timestamp": "2026-02-15T17:30:00+05:45",
+  "location": {
+    "address": "Ring Road, Koteshwor, Kathmandu",
+    "coordinates": {
+      "lat": 27.6767,
+      "lon": 85.3475
+    }
+  },
+  "incident_type": "accident",
+  "severity": "severe",
+  "details": {
+    "vehicles_involved": 3,
+    "injuries_reported": 5,
+    "road_blocked": true,
+    "traffic_impact": "major",
+    "weather": "clear",
+    "visibility": "good"
+  },
+  "required_resources": {
+    "police": 2,
+    "ambulance": 2,
+    "fire": 0
+  },
+  "expected_outcomes": {
+    "response_time_target": "8 minutes",
+    "resolution_time_estimate": "45 minutes",
+    "traffic_diversion_needed": true
+  },
+  "simulation_parameters": {
+    "available_police_units": 5,
+    "available_ambulances": 3,
+    "traffic_congestion_level": "high",
+    "concurrent_incidents": 2
+  },
+  "success_criteria": {
+    "all_resources_assigned": true,
+    "response_time_met": true,
+    "proper_coordination": true,
+    "complete_audit_trail": true
+  }
+}
