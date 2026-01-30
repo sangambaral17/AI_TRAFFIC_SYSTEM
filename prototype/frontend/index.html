@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITMS - Emergency Response Command Dashboard</title>
+    
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>🚨 AITMS Emergency Response Dashboard</h1>
+            <p class="subtitle">AI-Assisted Integrated Traffic Management System - Phase 1 Prototype</p>
+        </div>
+        <div class="header-actions">
+            <button id="newIncidentBtn" class="btn btn-primary">+ New Incident</button>
+            <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+            <button id="auditLogBtn" class="btn btn-secondary">📋 Audit Log</button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- Left Sidebar - Statistics & Incidents -->
+        <aside class="sidebar">
+            <!-- Statistics Cards -->
+            <div class="stats-section">
+                <h2>System Status</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="activeIncidents">0</div>
+                        <div class="stat-label">Active Incidents</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="availableResources">0</div>
+                        <div class="stat-label">Available Resources</div>
+                    </div>
+                </div>
+                <div class="resource-breakdown">
+                    <div class="resource-item">
+                        <span class="resource-icon">👮</span>
+                        <span class="resource-label">Police:</span>
+                        <span class="resource-count" id="policeCount">0</span>
+                    </div>
+                    <div class="resource-item">
+                        <span class="resource-icon">🚑</span>
+                        <span class="resource-label">Ambulance:</span>
+                        <span class="resource-count" id="ambulanceCount">0</span>
+                    </div>
+                    <div class="resource-item">
+                        <span class="resource-icon">🚒</span>
+                        <span class="resource-label">Fire:</span>
+                        <span class="resource-count" id="fireCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Incidents List -->
+            <div class="incidents-section">
+                <h2>Active Incidents</h2>
+                <div id="incidentsList" class="incidents-list">
+                    <!-- Incidents will be loaded here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content - Map -->
+        <main class="main-content">
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Incident Modal -->
+    <div id="newIncidentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report New Incident</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="newIncidentForm">
+                <div class="form-group">
+                    <label for="incidentType">Incident Type *</label>
+                    <select id="incidentType" required>
+                        <option value="">Select type...</option>
+                        <option value="accident">Road Accident</option>
+                        <option value="fire">Fire Emergency</option>
+                        <option value="medical">Medical Emergency</option>
+                        <option value="hazard">Road Hazard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="incidentSeverity">Severity *</label>
+                    <select id="incidentSeverity" required>
+                        <option value="">Select severity...</option>
+                        <option value="minor">Minor</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="severe">Severe</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="incidentLocation">Location *</label>
+                    <select id="incidentLocation" required>
+                        <option value="">Select location...</option>
+                        <option value="27.6767,85.3475">Ring Road, Koteshwor</option>
+                        <option value="27.7151,85.3109">Thamel Marg, Thamel</option>
+                        <option value="27.7333,85.3000">Chakrapath, Balaju</option>
+                        <option value="27.6783,85.2778">Tribhuvan University Road, Kirtipur</option>
+                        <option value="27.6710,85.4298">Arniko Highway, Bhaktapur</option>
+                        <option value="27.6944,85.2028">Prithvi Highway, Thankot</option>
+                        <option value="27.7351,85.3292">Maharajgunj Ring Road</option>
+                        <option value="27.6939,85.3131">Tripureshwor, Kathmandu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="incidentDescription">Description *</label>
+                    <textarea id="incidentDescription" rows="4" required placeholder="Describe the incident..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reportedBy">Reported By</label>
+                    <input type="text" id="reportedBy" value="Dispatcher" placeholder="Your name">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelIncidentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Incident</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Incident Details Modal -->
+    <div id="incidentDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailsIncidentNumber">Incident Details</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="incidentDetailsContent">
+                <!-- Details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Audit Log Modal -->
+    <div id="auditLogModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>📋 Audit Log</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="auditLogContent" class="audit-log-content">
+                <!-- Audit logs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>
