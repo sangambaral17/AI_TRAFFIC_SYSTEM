@@ -8,15 +8,15 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 from typing import Optional
 
-from ...infrastructure.database.database import get_db
-from ...domain.value_objects.location import Location
-from ...domain.value_objects.status import IncidentType, Severity, IncidentStatus
-from ...application.use_cases.create_incident import CreateIncidentRequest, CreateIncidentUseCase
-from ...application.use_cases.update_incident_status import (
+from infrastructure.database.database import get_db
+from domain.value_objects.location import Location
+from domain.value_objects.status import IncidentType, Severity, IncidentStatus
+from application.use_cases.create_incident import CreateIncidentRequest, CreateIncidentUseCase
+from application.use_cases.update_incident_status import (
     UpdateIncidentStatusRequest,
     UpdateIncidentStatusUseCase
 )
-from ..schemas.incident_schemas import (
+from api.schemas.incident_schemas import (
     IncidentCreateRequest,
     IncidentUpdateRequest,
     IncidentStatusUpdateRequest,
@@ -24,8 +24,8 @@ from ..schemas.incident_schemas import (
     IncidentListResponse,
     LocationSchema
 )
-from ..schemas.common_schemas import ErrorResponse
-from ..dependencies import (
+from api.schemas.common_schemas import ErrorResponse
+from api.dependencies import (
     get_create_incident_use_case,
     get_update_incident_status_use_case,
     get_incident_repository

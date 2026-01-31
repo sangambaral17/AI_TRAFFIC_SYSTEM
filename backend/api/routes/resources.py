@@ -7,11 +7,11 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 from typing import Optional
 
-from ...infrastructure.database.database import get_db
-from ...domain.entities.resource import Resource
-from ...domain.value_objects.location import Location
-from ...domain.value_objects.status import ResourceType, ResourceStatus
-from ..schemas.resource_schemas import (
+from infrastructure.database.database import get_db
+from domain.entities.resource import Resource
+from domain.value_objects.location import Location
+from domain.value_objects.status import ResourceType, ResourceStatus
+from api.schemas.resource_schemas import (
     ResourceCreateRequest,
     ResourceUpdateRequest,
     ResourceStatusUpdateRequest,
@@ -19,9 +19,9 @@ from ..schemas.resource_schemas import (
     ResourceListResponse,
     LocationSchema
 )
-from ..schemas.common_schemas import ErrorResponse
-from ..dependencies import get_resource_repository, get_audit_repository
-from ...domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from api.schemas.common_schemas import ErrorResponse
+from api.dependencies import get_resource_repository, get_audit_repository
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
 
 
 router = APIRouter(prefix="/resources", tags=["Resources"])

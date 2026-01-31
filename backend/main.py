@@ -9,10 +9,10 @@ from fastapi.responses import JSONResponse
 from datetime import datetime
 import logging
 
-from .config.settings import get_settings
-from .infrastructure.database.database import init_db
-from .api.routes import incidents, resources, assignments, audit
-from .api.schemas.common_schemas import HealthResponse, ErrorResponse
+from config.settings import get_settings
+from infrastructure.database.database import init_db
+from api.routes import incidents, resources, assignments, audit
+from api.schemas.common_schemas import HealthResponse, ErrorResponse
 
 # Configure logging
 logging.basicConfig(

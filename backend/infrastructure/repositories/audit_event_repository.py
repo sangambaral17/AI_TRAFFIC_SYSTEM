@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from .interfaces import IAuditEventRepository
-from ..database.models import AuditEventModel
-from ...domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from infrastructure.database.models import AuditEventModel
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
 
 
 class SqlAlchemyAuditEventRepository(IAuditEventRepository):
@@ -35,7 +35,7 @@ class SqlAlchemyAuditEventRepository(IAuditEventRepository):
             after_state=model.after_state,
             ip_address=model.ip_address,
             session_id=model.session_id,
-            metadata=model.metadata
+            metadata=model.event_metadata
         )
     
     def _to_model(self, entity: AuditEvent) -> AuditEventModel:
@@ -52,7 +52,7 @@ class SqlAlchemyAuditEventRepository(IAuditEventRepository):
         model.after_state = entity.after_state
         model.ip_address = entity.ip_address
         model.session_id = entity.session_id
-        model.metadata = entity.metadata
+        model.event_metadata = entity.metadata
         
         return model
     

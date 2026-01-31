@@ -7,10 +7,10 @@ to incidents based on type, severity, and proximity.
 from typing import List, Dict, Tuple
 from dataclasses import dataclass
 
-from ...domain.entities.incident import Incident
-from ...domain.entities.resource import Resource
-from ...domain.value_objects.status import IncidentType, Severity, ResourceType, ResourceStatus
-from ...domain.value_objects.location import Location
+from domain.entities.incident import Incident
+from domain.entities.resource import Resource
+from domain.value_objects.status import IncidentType, Severity, ResourceType, ResourceStatus
+from domain.value_objects.location import Location
 
 
 # Resource Requirements Matrix

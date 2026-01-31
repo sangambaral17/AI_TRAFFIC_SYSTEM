@@ -8,10 +8,10 @@ from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import datetime
 
-from ...infrastructure.database.database import get_db
-from ..schemas.audit_schemas import AuditEventResponse, AuditEventListResponse
-from ..schemas.common_schemas import ErrorResponse
-from ..dependencies import get_audit_repository
+from infrastructure.database.database import get_db
+from api.schemas.audit_schemas import AuditEventResponse, AuditEventListResponse
+from api.schemas.common_schemas import ErrorResponse
+from api.dependencies import get_audit_repository
 
 
 router = APIRouter(prefix="/audit", tags=["Audit"])

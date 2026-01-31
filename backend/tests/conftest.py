@@ -2,17 +2,32 @@
 Pytest configuration and shared fixtures.
 """
 import pytest
+import sys
+from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 from typing import Generator
 
-from backend.infrastructure.database.database import Base
+# Add backend directory to Python path
+backend_dir = Path(__file__).parent.parent
+sys.path.insert(0, str(backend_dir))
 
+from infrastructure.database.database import Base
+# Import models to ensure they are registered with Base.metadata before create_all
+from infrastructure.database import models
+
+
+from sqlalchemy.pool import StaticPool
 
 @pytest.fixture(scope="session")
 def test_engine():
     """Create a test database engine (in-memory SQLite)."""
-    engine = create_engine("sqlite:///:memory:", echo=False)
+    engine = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+        echo=False
+    )
     Base.metadata.create_all(engine)
     return engine
 

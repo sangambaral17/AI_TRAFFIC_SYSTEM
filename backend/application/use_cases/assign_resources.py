@@ -6,18 +6,18 @@ Orchestrates automatic resource assignment to an incident.
 from dataclasses import dataclass
 from typing import List
 
-from ...domain.entities.incident import Incident
-from ...domain.entities.resource import Resource
-from ...domain.entities.assignment import Assignment
-from ...domain.entities.audit_event import AuditEvent, AuditAction, EntityType
-from ...domain.value_objects.status import ResourceType, ResourceStatus
-from ...infrastructure.repositories.interfaces import (
+from domain.entities.incident import Incident
+from domain.entities.resource import Resource
+from domain.entities.assignment import Assignment
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from domain.value_objects.status import ResourceType, ResourceStatus
+from infrastructure.repositories.interfaces import (
     IIncidentRepository,
     IResourceRepository,
     IAssignmentRepository,
     IAuditEventRepository
 )
-from ..services.assignment_service import AssignmentService, ResourceWithDistance
+from application.services.assignment_service import AssignmentService, ResourceWithDistance
 
 
 @dataclass

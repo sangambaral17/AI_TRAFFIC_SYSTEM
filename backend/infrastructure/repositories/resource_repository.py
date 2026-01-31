@@ -6,12 +6,13 @@ Maps between Resource domain entities and ResourceModel database models.
 from typing import List, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+import json
 
 from .interfaces import IResourceRepository
-from ..database.models import ResourceModel
-from ...domain.entities.resource import Resource
-from ...domain.value_objects.location import Location
-from ...domain.value_objects.status import ResourceStatus, ResourceType
+from infrastructure.database.models import ResourceModel
+from domain.entities.resource import Resource
+from domain.value_objects.location import Location
+from domain.value_objects.status import ResourceStatus, ResourceType
 
 
 class SqlAlchemyResourceRepository(IResourceRepository):
@@ -35,6 +36,15 @@ class SqlAlchemyResourceRepository(IResourceRepository):
             address=model.station_name  # Use station name as placeholder
         )
         
+        # Deserialize capabilities from JSON string
+        capabilities = None
+        if model.capabilities:
+            try:
+                capabilities = json.loads(model.capabilities)
+            except (json.JSONDecodeError, TypeError):
+                # Fallback: treat as single capability
+                capabilities = [model.capabilities]
+        
         return Resource(
             id=model.id,
             resource_number=model.resource_number,
@@ -43,7 +53,7 @@ class SqlAlchemyResourceRepository(IResourceRepository):
             status=ResourceStatus(model.status),
             station_location=station_location,
             current_location=current_location,
-            capabilities=model.capabilities,
+            capabilities=capabilities,
             contact_number=model.contact_number,
             created_at=model.created_at,
             updated_at=model.updated_at,
@@ -66,7 +76,13 @@ class SqlAlchemyResourceRepository(IResourceRepository):
         model.station_lon = entity.station_location.longitude
         model.current_lat = entity.current_location.latitude
         model.current_lon = entity.current_location.longitude
-        model.capabilities = entity.capabilities
+        
+        # Serialize capabilities to JSON string
+        if entity.capabilities:
+            model.capabilities = json.dumps(entity.capabilities)
+        else:
+            model.capabilities = None
+            
         model.contact_number = entity.contact_number
         model.created_by = entity.created_by
         model.updated_by = entity.updated_by

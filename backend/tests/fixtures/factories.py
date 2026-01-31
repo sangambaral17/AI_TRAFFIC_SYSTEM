@@ -2,12 +2,12 @@
 Test data factories for creating domain entities.
 """
 from datetime import datetime
-from backend.domain.entities.incident import Incident
-from backend.domain.entities.resource import Resource
-from backend.domain.entities.assignment import Assignment
-from backend.domain.entities.audit_event import AuditEvent, AuditAction, EntityType
-from backend.domain.value_objects.location import Location
-from backend.domain.value_objects.status import (
+from domain.entities.incident import Incident
+from domain.entities.resource import Resource
+from domain.entities.assignment import Assignment
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from domain.value_objects.location import Location
+from domain.value_objects.status import (
     IncidentType,
     Severity,
     IncidentStatus,

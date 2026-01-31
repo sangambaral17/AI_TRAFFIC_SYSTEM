@@ -6,25 +6,25 @@ Thin orchestration layer for assignment endpoints.
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.orm import Session
 
-from ...infrastructure.database.database import get_db
-from ...application.use_cases.assign_resources import (
+from infrastructure.database.database import get_db
+from application.use_cases.assign_resources import (
     AssignResourcesRequest,
     AssignResourcesUseCase
 )
-from ..schemas.assignment_schemas import (
+from api.schemas.assignment_schemas import (
     AssignmentResponse,
     AssignmentListResponse,
     AssignResourcesResponse,
     AssignmentArrivalRequest,
     AssignmentCompletionRequest
 )
-from ..schemas.common_schemas import ErrorResponse
-from ..dependencies import (
+from api.schemas.common_schemas import ErrorResponse
+from api.dependencies import (
     get_assign_resources_use_case,
     get_assignment_repository,
     get_audit_repository
 )
-from ...domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
 
 
 router = APIRouter(prefix="/assignments", tags=["Assignments"])

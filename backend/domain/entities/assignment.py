@@ -36,6 +36,7 @@ class Assignment:
     # Audit fields
     created_by: str = "System"
     updated_by: str = "System"
+    updated_at: Optional[datetime] = None
     
     # Version for optimistic locking
     version: int = 1
@@ -51,6 +52,9 @@ class Assignment:
         # Set assigned timestamp if not provided
         if self.assigned_at is None:
             self.assigned_at = datetime.utcnow()
+            
+        if self.updated_at is None:
+            self.updated_at = self.assigned_at
     
     def mark_arrived(self, updated_by: str = "System") -> None:
         """

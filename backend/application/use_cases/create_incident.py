@@ -6,17 +6,17 @@ Orchestrates the creation of a new incident with automatic resource assignment.
 from dataclasses import dataclass
 from typing import List, Optional
 
-from ...domain.entities.incident import Incident
-from ...domain.entities.assignment import Assignment
-from ...domain.entities.audit_event import AuditEvent, AuditAction, EntityType
-from ...domain.value_objects.location import Location
-from ...domain.value_objects.status import IncidentType, Severity
-from ...infrastructure.repositories.interfaces import (
+from domain.entities.incident import Incident
+from domain.entities.assignment import Assignment
+from domain.entities.audit_event import AuditEvent, AuditAction, EntityType
+from domain.value_objects.location import Location
+from domain.value_objects.status import IncidentType, Severity
+from infrastructure.repositories.interfaces import (
     IIncidentRepository,
     IAssignmentRepository,
     IAuditEventRepository
 )
-from ..services.assignment_service import AssignmentService, ResourceWithDistance
+from application.services.assignment_service import AssignmentService, ResourceWithDistance
 
 
 @dataclass

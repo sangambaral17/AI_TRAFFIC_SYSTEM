@@ -7,8 +7,8 @@ from typing import List, Optional
 from sqlalchemy.orm import Session
 
 from .interfaces import IAssignmentRepository
-from ..database.models import AssignmentModel
-from ...domain.entities.assignment import Assignment
+from infrastructure.database.models import AssignmentModel
+from domain.entities.assignment import Assignment
 
 
 class SqlAlchemyAssignmentRepository(IAssignmentRepository):

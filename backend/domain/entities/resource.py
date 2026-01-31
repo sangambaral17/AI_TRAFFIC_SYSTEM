@@ -4,7 +4,7 @@ Domain Entity - Resource
 Represents an emergency response resource (police, ambulance, fire).
 """
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 from dataclasses import dataclass, field
 
 from ..value_objects.location import Location
@@ -33,7 +33,7 @@ class Resource:
     current_location: Location = None  # Current position
     
     # Capabilities and contact
-    capabilities: Optional[str] = None
+    capabilities: Optional[List[str]] = None
     contact_number: Optional[str] = None
     
     # Audit fields
@@ -60,6 +60,9 @@ class Resource:
         # Set timestamps if not provided
         if self.created_at is None:
             self.created_at = datetime.utcnow()
+            
+        if self.updated_at is None:
+            self.updated_at = self.created_at
     
     def can_transition_to(self, new_status: ResourceStatus) -> bool:
         """

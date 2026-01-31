@@ -8,10 +8,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from .interfaces import IIncidentRepository
-from ..database.models import IncidentModel
-from ...domain.entities.incident import Incident
-from ...domain.value_objects.location import Location
-from ...domain.value_objects.status import IncidentStatus, IncidentType, Severity
+from infrastructure.database.models import IncidentModel
+from domain.entities.incident import Incident
+from domain.value_objects.location import Location
+from domain.value_objects.status import IncidentStatus, IncidentType, Severity
 
 
 class SqlAlchemyIncidentRepository(IIncidentRepository):

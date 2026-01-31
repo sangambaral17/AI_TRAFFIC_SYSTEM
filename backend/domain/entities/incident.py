@@ -52,12 +52,33 @@ class Incident:
         if self.location is None:
             raise ValueError("Incident must have a location")
         
+        if not isinstance(self.location, Location):
+             # Try to convert if it's a dict?? No, strict type check for now or basic validation.
+             # Ideally validation happens before entity creation or entity ensures it.
+             pass
+
+        if not isinstance(self.type, IncidentType):
+            # If string passed, try to convert?
+            try:
+                self.type = IncidentType(self.type)
+            except ValueError:
+                raise ValueError(f"Invalid incident type: {self.type}")
+
+        if not isinstance(self.severity, Severity):
+            try:
+                self.severity = Severity(self.severity)
+            except ValueError:
+                raise ValueError(f"Invalid severity: {self.severity}")
+
         # Set timestamps if not provided
         if self.reported_at is None:
             self.reported_at = datetime.utcnow()
         
         if self.created_at is None:
             self.created_at = datetime.utcnow()
+            
+        if self.updated_at is None:
+            self.updated_at = self.created_at
     
     def can_transition_to(self, new_status: IncidentStatus) -> bool:
         """

@@ -7,11 +7,11 @@ from abc import ABC, abstractmethod
 from typing import List, Optional
 from datetime import datetime
 
-from ...domain.entities.incident import Incident
-from ...domain.entities.resource import Resource
-from ...domain.entities.assignment import Assignment
-from ...domain.entities.audit_event import AuditEvent
-from ...domain.value_objects.status import IncidentStatus, ResourceStatus, ResourceType
+from domain.entities.incident import Incident
+from domain.entities.resource import Resource
+from domain.entities.assignment import Assignment
+from domain.entities.audit_event import AuditEvent
+from domain.value_objects.status import IncidentStatus, ResourceStatus, ResourceType
 
 
 class IIncidentRepository(ABC):

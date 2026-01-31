@@ -186,7 +186,7 @@ class AuditEventModel(Base):
     # Context
     ip_address = Column(String(50), nullable=True)
     session_id = Column(String(100), nullable=True)
-    metadata = Column(JSON, nullable=True)
+    event_metadata = Column("metadata", JSON, nullable=True)
     
     # Constraints
     __table_args__ = (
